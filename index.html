@@ -4,54 +4,94 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hydraulic Trolley — Demo</title>
-  <meta name="description" content="Simple demo page for a hydraulic trolley. Responsive, accessible single-file HTML." />
+  <meta name="description" content="Colorful demo page for a hydraulic trolley. Single-file HTML." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg:#0f1724; /* dark navy */
-      --card:#0b1220;
-      --muted:#97a0b8;
-      --accent:#06b6d4;
-      --glass: rgba(255,255,255,0.04);
+      /* baby blue + colorful theme */
+      --bg:#e0f2fe;            /* baby blue */
+      --header:#38bdf8;        /* sky blue */
+      --hero-left:#ffffff;
+      --hero-right:#f0f9ff;
+      --card-1:#fde68a;        /* yellow */
+      --card-2:#bbf7d0;        /* green */
+      --card-3:#ddd6fe;        /* purple */
+      --preview:#cffafe;      /* cyan */
+      --accent:#2563eb;       /* blue */
+      --muted:#374151;
+      --text-dark:#0f172a;
       font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
     }
-    *{box-sizing:border-box}
-    body{margin:0;background:linear-gradient(180deg,#071025 0%, #051223 100%);color:#e6eef6;}
 
-    /* Top header with 'hydraulic trolley' prominent */
-    header.site-header{
-      position:sticky;top:0;z-index:40;backdrop-filter: blur(6px);
-      background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.35));
-      border-bottom:1px solid rgba(255,255,255,0.04);
-    }
-    .nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px 20px}
+    *{box-sizing:border-box}
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+}
+
+    header.site-header {
+  background: linear-gradient(90deg, #38bdf8, #60a5fa, #a78bfa);
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+    .nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:8px 20px}
     .brand{display:flex;align-items:center;gap:12px}
-    .brand .logo{width:52px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(7,12,20,0.6)}
-    .brand h1{font-size:18px;margin:0;font-weight:700;letter-spacing:0.2px}
-    .brand p{margin:0;font-size:12px;color:var(--muted)}
+    .brand .logo{width:52px;height:48px;border-radius:12px;background:linear-gradient(135deg,#fff,#ffd700);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(7,12,20,0.12)}
+    .brand h1{font-size:20px;margin:0;font-weight:800;color:white}
+    .brand p{margin:0;font-size:12px;color:rgba(255,255,255,0.9)}
     nav.desktop{margin-left:auto;display:flex;gap:12px}
-    nav.desktop a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px}
-    nav.desktop a:hover{background:var(--glass);color:#fff}
+    nav.desktop a{color:rgba(255,255,255,0.95);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
+    nav.desktop a:hover{filter:brightness(0.95);transform:translateY(-1px)}
 
     .container{max-width:1100px;margin:28px auto;padding:0 20px}
 
     .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
-    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:14px;border:1px solid rgba(255,255,255,0.02)}
-    .hero-title{font-size:34px;margin:0 0 8px;line-height:1.02}
-    .hero-sub{color:var(--muted);margin:0 0 18px}
-    .cta{display:inline-block;background:linear-gradient(90deg,var(--accent),#7c3aed);color:#042027;padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none}
+    .hero-card{background:var(--hero-left);padding:28px;border-radius:16px;border:2px solid rgba(15,23,42,0.08)}
+    .hero-title{font-size:36px;margin:0 0 8px;line-height:1.02;color:var(--text-dark)}
+    .hero-sub{color:var(--muted);margin:0 0 14px}
+    .cta{display:inline-block;background:linear-gradient(90deg,#06b6d4,#7c3aed);color:white;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none;box-shadow:0 8px 30px rgba(99,102,241,0.12)}
+    .btn-secondary{display:inline-block;background:transparent;border:2px dashed rgba(15,23,42,0.06);padding:10px 14px;border-radius:12px;color:var(--muted);font-weight:700;text-decoration:none}
 
-    /* trolley preview card */
-    .trolley-preview{display:flex;flex-direction:column;align-items:center;padding:24px;border-radius:12px;background:linear-gradient(180deg,#06111a,#071424);border:1px solid rgba(255,255,255,0.03)}
-    .trolley-svg{width:100%;height:200px;display:flex;align-items:center;justify-content:center}
-    .trolley-name{margin-top:10px;font-weight:700}
+    /* trolley preview */
+    .trolley-preview{display:flex;flex-direction:column;align-items:center;padding:20px;border-radius:16px;background:var(--preview);border:2px solid rgba(15,23,42,0.04)}
+    .trolley-svg{width:100%;height:220px;display:flex;align-items:center;justify-content:center}
+    .trolley-name{margin-top:12px;font-weight:800;color:var(--text-dark)}
 
     section.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-    .card{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .card{padding:18px;border-radius:14px;color:#0f172a;box-shadow:0 10px 30px rgba(2,6,23,0.08);border:1px solid rgba(15,23,42,0.08)}
     .card h3{margin:0 0 8px}
     .muted{color:var(--muted);font-size:14px}
+
+    #features .cards .card, #gallery .cards .card{background:#93c5fd;color:#0f172a;font-weight:700}
+
+    /* team boxes colorful */
+    #team ul{display:flex;gap:12px;flex-wrap:wrap;padding:0;margin:0}
+    #team li{list-style:none}
+    .team-link {
+  padding: 32px 44px;
+  font-size: 26px;
+  border-radius: 20px;
+  cursor: pointer;
+  background: #e5e7eb;
+  color: #111827;
+  font-weight: 900;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.team-link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+    .team-1{background:linear-gradient(135deg,#ffb4a2,#ffecd2)}
+    .team-2{background:linear-gradient(135deg,#c7f9cc,#bbf7d0)}
+    .team-3{background:linear-gradient(135deg,#cfe8ff,#bfdfff)}
+    .team-4{background:linear-gradient(135deg,#f5d0fe,#fbe7c6)}
+    .team-5{background:linear-gradient(135deg,#ffd6e0,#ffdce6)}
 
     footer{max-width:1100px;margin:40px auto;padding:20px;color:var(--muted);text-align:center}
 
@@ -59,32 +99,32 @@
     @media (max-width:980px){
       .hero{grid-template-columns:1fr}
       section.cards{grid-template-columns:repeat(2,1fr)}
+      .trolley-svg{height:180px}
     }
     @media (max-width:560px){
       nav.desktop{display:none}
       .brand h1{font-size:16px}
       section.cards{grid-template-columns:1fr}
-      .trolley-svg{height:150px}
-      .hero-title{font-size:26px}
+      .hero-title{font-size:24px}
     }
-  </style>
+  .team-role{margin-top:8px;text-align:center;font-weight:700;color:#9ca3af}
+</style>
 </head>
 <body>
   <header class="site-header" role="banner">
     <div class="nav">
       <div class="brand" aria-label="Hydraulic Trolley brand">
         <div class="logo" aria-hidden="true">
-          <!-- small gear + trolley icon -->
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="2" y="3" width="20" height="14" rx="2" fill="white" opacity="0.08"/>
-            <path d="M3 8h18" stroke="white" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round"/>
-            <circle cx="8" cy="18" r="1" fill="white" opacity="0.9"/>
-            <circle cx="16" cy="18" r="1" fill="white" opacity="0.9"/>
+            <rect x="2" y="3" width="20" height="14" rx="2" fill="#fff" opacity="0.12"/>
+            <path d="M3 8h18" stroke="#fff" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="8" cy="18" r="1.2" fill="#fff" opacity="0.95"/>
+            <circle cx="16" cy="18" r="1.2" fill="#fff" opacity="0.95"/>
           </svg>
         </div>
         <div>
           <h1>Hydraulic Trolley</h1>
-          <p>Compact lifting trolley demo</p>
+          <p>Colorful demo</p>
         </div>
       </div>
 
@@ -101,24 +141,23 @@
       <div class="hero">
         <div class="hero-card">
           <h2 class="hero-title">Hydraulic Trolley</h2>
-          
-          <p class="muted">Lift capacity, mobility, and safety features summarized below. Use this template as a starting point and replace images/specs to match your model.</p>
+          <p class="hero-sub">Lift capacity, mobility, and safety features summarized below.</p>
 
           <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
             <a class="cta" href="#specs">View Specs</a>
-            <a style="color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.02)" href="#gallery">See Gallery</a>
+            <a class="btn-secondary" href="#gallery">See Gallery</a>
           </div>
 
           <section class="cards" aria-label="Quick facts">
-            <div class="card">
+            <div class="card" style="background:var(--card-1)">
               <h3>Capacity</h3>
               <p class="muted">400 g</p>
             </div>
-            <div class="card">
+            <div class="card" style="background:var(--card-2)">
               <h3>Power</h3>
               <p class="muted">Hydraulic pump (manual / electric options)</p>
             </div>
-            <div class="card">
+            <div class="card" style="background:var(--card-3)">
               <h3>Mobility</h3>
               <p class="muted">Swivel casters with locking brakes</p>
             </div>
@@ -127,27 +166,34 @@
 
         <aside class="trolley-preview" aria-labelledby="trolley-heading">
           <div class="trolley-svg" role="img" aria-label="Illustration of a hydraulic trolley">
-            <!-- stylized trolley SVG -->
+            <!-- colorful trolley SVG -->
             <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" width="100%" height="100%">
               <defs>
-                <linearGradient id="g1" x1="0" x2="1">
-                  <stop offset="0" stop-color="#06b6d4" stop-opacity="0.95"/>
-                  <stop offset="1" stop-color="#7c3aed" stop-opacity="0.95"/>
+                <linearGradient id="gA" x1="0" x2="1">
+                  <stop offset="0" stop-color="#ff7a7a"/>
+                  <stop offset="0.5" stop-color="#ffd36b"/>
+                  <stop offset="1" stop-color="#7ad6ff"/>
+                </linearGradient>
+                <linearGradient id="gB" x1="0" x2="1">
+                  <stop offset="0" stop-color="#7c3aed"/>
+                  <stop offset="1" stop-color="#06b6d4"/>
                 </linearGradient>
               </defs>
-              <rect x="20" y="40" rx="18" width="560" height="180" fill="#071428" stroke="#0b2030" stroke-width="2" />
-              <rect x="80" y="-10" rx="12" width="380" height="60" fill="url(#g1)" opacity="0.95" transform="translate(0,70) rotate(3 270 30)" />
-              <!-- pump body -->
-              <rect x="120" y="140" rx="8" width="240" height="60" fill="#0f1724" stroke="#0b2030"/>
+
+              <rect x="20" y="40" rx="22" width="560" height="180" fill="url(#gA)" opacity="0.95" />
+              <rect x="120" y="120" rx="8" width="360" height="40" fill="url(#gB)"/>
+
               <!-- lift arm -->
-              <rect x="200" y="80" rx="6" width="40" height="120" fill="#9fb6c6"/>
-              <rect x="255" y="70" rx="6" width="160" height="20" fill="#dbe9ee"/>
-              <!-- wheels -->
-              <circle cx="160" cy="230" r="20" fill="#08121a" stroke="#3b5569" stroke-width="6"/>
-              <circle cx="420" cy="230" r="20" fill="#08121a" stroke="#3b5569" stroke-width="6"/>
-              <!-- highlights -->
+              <rect x="220" y="70" rx="6" width="30" height="120" fill="#ffffff" opacity="0.9"/>
+              <rect x="270" y="60" rx="6" width="140" height="22" fill="#ffffff" opacity="0.9"/>
+
+              <!-- wheels colorful -->
+              <circle cx="160" cy="230" r="26" fill="#111827" stroke="#fff" stroke-width="6"/>
+              <circle cx="420" cy="230" r="26" fill="#111827" stroke="#fff" stroke-width="6"/>
+
+              <!-- accents -->
               <g opacity="0.18">
-                <rect x="120" y="40" width="240" height="10" fill="white" />
+                <rect x="120" y="40" width="240" height="10" fill="#fff" />
               </g>
             </svg>
           </div>
@@ -157,55 +203,60 @@
         </aside>
       </div>
 
-      <section id="features" style="margin-top:28px">
-        <h2 style="margin:0 0 10px">Features</h2>
-        <p class="muted">Key highlights of the trolley product line.</p>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px">
-          <div class="card">
-            <h3>Hydraulic Pump</h3>
-            <p class="muted">Smooth lift and controlled descent with overload protection options.</p>
-          </div>
-          <div class="card">
-            <h3>Safety</h3>
-            <p class="muted">Integrated safety locks, pressure relief valve, and anti-slip forks.</p>
-          </div>
-          <div class="card">
-            <h3>Customization</h3>
-            <p class="muted">Different fork lengths, electric lift upgrades, and materials.</p>
-          </div>
+      <section id="features" style="margin-top:40px">
+        <h2>Features</h2>
+        <div class="cards">
+          <div class="card" style="background:var(--card-1)">Strong frame</div>
+          <div class="card" style="background:var(--card-2)">Easy to move</div>
+          <div class="card" style="background:var(--card-3)">Safe lifting</div>
         </div>
       </section>
 
-      <section id="specs" style="margin-top:28px">
+      <section id="specs" style="margin-top:40px">
         <h2>Specifications</h2>
-        <table style="width:100%;border-collapse:collapse;margin-top:12px;color:var(--muted)">
-          <tbody>
-            <tr><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,0.03)"><strong>Load capacity</strong></td><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,0.03)">400 g</td></tr>
-            <tr><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,0.03)"><strong>Lift height</strong></td><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,0.03)">115 — 2000 mm</td></tr>
-            <tr><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,0.03)"><strong>Fork lengths</strong></td><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,0.03)">800 / 1000 / 1150 mm</td></tr>
-            <tr><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,0.03)"><strong>Wheels</strong></td><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,0.03)">PU or Nylon caster options</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section id="gallery" style="margin-top:28px">
-        <h2>Gallery</h2>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
-          <img src="https://via.placeholder.com/400x250?text=Hydraulic+Trolley+1" alt="Hydraulic trolley photo 1" style="width:100%;border-radius:10px;display:block"/>
-          <img src="https://via.placeholder.com/400x250?text=Hydraulic+Trolley+2" alt="Hydraulic trolley photo 2" style="width:100%;border-radius:10px;display:block"/>
-          <img src="https://via.placeholder.com/400x250?text=Hydraulic+Trolley+3" alt="Hydraulic trolley photo 3" style="width:100%;border-radius:10px;display:block"/>
+        <div class="cards">
+          <div class="card" style="background:linear-gradient(135deg,#fde68a,#fca5a5)">
+            <p><strong>Capacity:</strong> 400 g</p>
+          </div>
+          <div class="card" style="background:linear-gradient(135deg,#bbf7d0,#86efac)">
+            <p><strong>Type:</strong> Hydraulic</p>
+          </div>
         </div>
       </section>
 
-      <section id="team" style="margin-top:28px">
+      <section id="gallery" style="margin-top:40px">
+        <h2>Gallery</h2>
+        <div class="cards">
+          <div class="card" style="background:linear-gradient(135deg,#93c5fd,#c7d2fe)">Image 1</div>
+          <div class="card" style="background:linear-gradient(135deg,#fbcfe8,#fda4af)">Image 2</div>
+          <div class="card" style="background:linear-gradient(135deg,#a7f3d0,#5eead4)">Image 3</div>
+        </div>
+      </section>
+
+      <section id="team" style="margin-top:40px">
         <h2>Team</h2>
         <p class="muted">Members who worked on this project:</p>
-        <ul style="list-style:none;padding:0;display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
-          <li class="card" style="padding:0;min-width:240px;border-radius:0;border:2px solid rgba(255,255,255,0.12)"><a href="#tameem" style="display:block;padding:28px;font-size:24px;font-weight:700;text-align:center;color:inherit;text-decoration:none">Tameem</a></li>
-          <li class="card" style="padding:0;min-width:240px;border-radius:0;border:2px solid rgba(255,255,255,0.12)"><a href="#yahia" style="display:block;padding:28px;font-size:24px;font-weight:700;text-align:center;color:inherit;text-decoration:none">Yahia</a></li>
-          <li class="card" style="padding:0;min-width:240px;border-radius:0;border:2px solid rgba(255,255,255,0.12)"><a href="#mohamed" style="display:block;padding:28px;font-size:24px;font-weight:700;text-align:center;color:inherit;text-decoration:none">Mohamed</a></li>
-          <li class="card" style="padding:0;min-width:240px;border-radius:0;border:2px solid rgba(255,255,255,0.12)"><a href="#ziad" style="display:block;padding:28px;font-size:24px;font-weight:700;text-align:center;color:inherit;text-decoration:none">Ziad</a></li>
-          <li class="card" style="padding:0;min-width:240px;border-radius:0;border:2px solid rgba(255,255,255,0.12)"><a href="#mody" style="display:block;padding:28px;font-size:24px;font-weight:700;text-align:center;color:inherit;text-decoration:none">Mody</a></li>
+        <ul>
+          <li>
+  <div class="team-link team-1" data-role="Leader">Tameem</div>
+  <div class="team-role" hidden>Leader</div>
+</li>
+          <li>
+  <div class="team-link team-2" data-role="Presenter & Builder">Yahia</div>
+  <div class="team-role" hidden>Presenter & Builder</div>
+</li>
+          <li>
+  <div class="team-link team-3" data-role="Supplier & Builder">Mohamed</div>
+  <div class="team-role" hidden>Supplier & Builder</div>
+</li>
+          <li>
+  <div class="team-link team-4" data-role="Coding & Builder">Ziad</div>
+  <div class="team-role" hidden>Coding & Builder</div>
+</li>
+          <li>
+  <div class="team-link team-5" data-role="Builder">Mody</div>
+  <div class="team-role" hidden>Builder</div>
+</li>
         </ul>
       </section>
 
@@ -217,9 +268,15 @@
   </footer>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    // Simple client-side enhancement placeholder
-    document.querySelectorAll('form').forEach(f=>f.addEventListener('submit', e=>{e.preventDefault();alert('Form demo: replace with real backend or remove preventDefault()');}));
-  </script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.querySelectorAll('#team li').forEach(item=>{
+    const box = item.querySelector('.team-link');
+    const role = item.querySelector('.team-role');
+    box.addEventListener('click',()=>{
+      role.hidden = !role.hidden;
+    });
+  });
+</script>
 </body>
 </html>
